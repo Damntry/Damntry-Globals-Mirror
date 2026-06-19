@@ -55,9 +55,9 @@ namespace Damntry.UtilsMirror.Components {
 		private readonly Harmony harmony = new(typeof(SyncVarNetworkBehaviour<T>).FullName);
 
 
-
+#if DEBUG
 		private static readonly bool IS_DEBUG_NETWORK_TESTS__ENABLED = false;
-
+#endif
 
 
 		/// <summary>
@@ -635,7 +635,7 @@ namespace Damntry.UtilsMirror.Components {
 			UpdateSupermarketName(SuperMarketName);
 		}
 
-		#region * VANILLA GAME CALL FLOW FROM HOST TO CLIENT *
+        #region * VANILLA GAME CALL FLOW FROM HOST TO CLIENT *
 
 		[ClientRpc]
 		private void RpcUpdateSuperMarketName(string SuperMarketText) {
@@ -661,9 +661,9 @@ namespace Damntry.UtilsMirror.Components {
 			//All the updating code in the client
 		}
 
-		#endregion
+        #endregion
 
-		#region * VANILLA GAME CALL FLOW FROM CLIENT TO HOST *
+        #region * VANILLA GAME CALL FLOW FROM CLIENT TO HOST *
 
 		[Command(requiresAuthority = false)]
 		public void CmdSetSupermarketText(string SuperMarketText) {
@@ -686,7 +686,7 @@ namespace Damntry.UtilsMirror.Components {
 			RpcUpdateSuperMarketName(SuperMarketText);
 		}
 
-		#endregion
+        #endregion
 		*/
 
 
